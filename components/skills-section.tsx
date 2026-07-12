@@ -9,7 +9,7 @@ const skillCategories = [
   },
   {
     title: "Data & ML",
-    skills: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Scikit-Learn", "Statistics"],
+    skills: ["Pandas", "NumPy", "Matplotlib", "Tensorflow", "Keras", "Scikit-Learn", "Statistics"],
   },
   {
     title: "Databases",
