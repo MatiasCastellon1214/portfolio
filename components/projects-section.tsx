@@ -110,19 +110,50 @@ const projects: Project[] = [
     },
   },
   {
-    title: "SQL Data Migration Suite",
-    shortDescription: "Mission-critical ETL sync procedures between SuccessFactors, SAP HANA, and AWS S3 for enterprise HR master data.",
-    longDescription: "A secure and atomic data migration utility designed to synchronize enterprise master data during corporate software transitions. Built elaborate extraction views, stored procedures with strict safety checkpoints, and custom python reconciliation scripts to guarantee perfect synchronization.",
-    tags: ["SQL Server", "SAP HANA", "AWS S3", "ETL", "Python"],
-    github: "https://github.com/MatiasCastellon1214",
-    workflow: "/images/migration.jpg",
+    title: "MovieAPI — Full Stack Movie Browser with Reviews",
+    shortDescription: "Web application to browse movies, watch embedded YouTube trailers, and submit persistent reviews using a RESTful API.",
+    longDescription: "MovieAPI is a full-stack web application that lets users explore a curated collection of 10 movies through an interactive carousel UI. Each movie card displays posters, backdrop images, genres, and links to embedded YouTube trailers. Users can write and delete reviews that persist in MongoDB Atlas. The frontend is built with React 18 (Create React App) using Bootstrap 5 and Material UI for the carousel, while the backend exposes a RESTful API via Spring Boot 3.2.1 with Java 17. Reviews are stored both as standalone documents and embedded references within movie documents using Spring Data MongoDB and MongoTemplate for atomic push/pull operations.",
+    tags: ["React", "Spring Boot", "Java", "MongoDB", "MongoDB Atlas", "Maven", "Axios", "Bootstrap", "Material UI", "REST API"],
+    github: "https://github.com/MatiasCastellon1214/fullStackMovieProjectfullStackMovieProject.git",
+    liveUrl: "images/fullstackMovieProject.gif",
+    workflow: "/images/fullStackMovieProject.png",
     details: {
-      role: "Database Administrator / Engineer",
-      timeline: "Aug 2023 - Jan 2024",
-      challenges: "Mapping disparate legacy tables into SuccessFactors schemas without interrupting live daily transactions. Designed elaborate staging schemas with strict constraints and automated a dual-verification reconciliation script that validated column-checksums post-migration.",
+      role: "Full Stack Developer",
+      timeline: "Feb 2024 - Apr 2025",
+      challenges: "Dual-storage review architecture required keeping review documents in sync with embedded review references inside movie documents. Solved using MongoTemplate.updateFirst() with $push on creation and updateMulti() with $pull on deletion, ensuring consistency between the reviews collection and the reviewIds array across all affected movies. Also configured CORS handling between React dev server (port 3000) and Spring Boot backend (port 8080) using @CrossOrigin on all controllers.",
       outcomes: "Migrated over 500,000 corporate records with absolute data fidelity and zero downtime. Improved query transaction speed by 45% during critical migration intervals through temporary index structures.",
     },
   },
+  {
+    title: "Certified Tech Developer Career Portfolio",
+    shortDescription: "Web-Portfolio im Rahmen des Studiengangs „Certified Tech Developer“ (Digital House, Mercado Libre, Globant).",
+    longDescription: "A static, responsive web application that presents the complete curriculum for the Certified Tech Developer program. It displays 11 technical courses and 6 soft skills workshops, with detailed syllabi organized by module and keywords. It includes personal sections (About Me, Resume, Contact). Vanilla architecture without frameworks, using Bootstrap 5 for layout, Slick Carousel for mobile navigation, and local data in JSON. Deployed on Netlify.",
+    tags: ["HTML5", "CSS3", "Vanilla JavaScript", "Bootstrap 5", "Slick Carousel", "Font Awesome", "Netlify"],
+    github: "https://github.com/MatiasCastellon1214/proyectoAvanceDeCarrera.git",
+    liveUrl: "/images/proyectoAvanceDeCarrera.gif",
+    workflow: "/images/proyectoAvanceDeCarrera.png",
+    details: {
+      role: "Frontend Developer",
+      timeline: "Jan 2024 - May 2024",
+      challenges: "Design a responsive experience that works without a backend or build tools. Implement a touch-enabled carousel on mobile (<574px) while maintaining the grid layout on desktop, all using vanilla JavaScript. Manage bilingual data (ES/EN) from static JSON files without a routing system or state management.",
+      outcomes: "A functional portfolio that deploys quickly on Netlify with zero infrastructure costs. Optimized initial load with no heavy dependencies. "
+    }
+},
+{
+    title: "Clínica Odontológica — Dental Clinic Management System",
+    shortDescription: "Full-stack web application to manage patients, dentists, and appointments in a dental clinic with a RESTful API and Docker deployment.",
+    longDescription: "Dental Clinic Management System is a full-stack web application for managing a dental clinic's daily operations. It provides CRUD functionality for patients (with embedded addresses), dentists, and appointments. The frontend is built with vanilla HTML5, Bootstrap 4.4.1, and JavaScript ES6 using the Fetch API for asynchronous communication. The backend exposes a RESTful API via Spring Boot 2.7.17 with Java 17, following a layered architecture (Controller → Service → Repository → JPA Entities). Data persistence is handled by an embedded H2 database stored as a file, with the schema auto-created by Hibernate (ddl-auto=create). The entire application is containerized using a multi-stage Docker build and orchestrated via Docker Compose with a persistent volume for the database. ModelMapper 2.4.4 handles DTO-Entity conversions across three DTO layers (entrada, modificacion, salida). Exception handling is centralized via @RestControllerAdvice returning proper HTTP status codes (400, 404). The project includes integration tests using JUnit 5 and SpringBootTest.",
+    tags: ["Spring Boot", "Java", "H2 Database", "Maven", "JPA/Hibernate", "Bootstrap", "REST API", "Docker", "Docker Compose", "JUnit 5", "ModelMapper"],
+    github: "https://github.com/MatiasCastellon1214/trabajoIntegradorBackEnd1.git",
+    liveUrl: "images/trabajoIntegradorBackEnd1.gif",
+    workflow: "images/BackendProject.png",
+    details: {
+        role: "Full Stack Developer",
+        timeline: "Dec 2023 - May 2024",
+        challenges: "Dual DTO mapping architecture (entrada/modificacion/salida) with ModelMapper required custom configuration for nested entity relationships, particularly the Paciente→Domicilio @OneToOne cascade mapping. The Turno creation logic demanded cross-service validation to verify the existence of both Paciente and Odontologo before persisting the appointment. Additionally, configuring Docker multi-stage builds with H2's file-based persistence required careful volume mapping between the container's /data directory and the host's ./dbdata folder to ensure data survived container restarts.",
+        outcomes: "Successfully delivered a fully containerized dental clinic management system with complete CRUD operations across three entities, centralized exception handling, and persistent data storage. The application runs reliably across environments via Docker Compose with a single command, and includes integration tests validating the complete service layer."
+    }
+},
 ];
 
 export function ProjectsSection() {
