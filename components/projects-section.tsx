@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Github,
   ExternalLink,
@@ -18,6 +18,14 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 
 interface Project {
   title: string;
@@ -144,8 +152,8 @@ const projects: Project[] = [
     shortDescription: "Full-stack web application to manage patients, dentists, and appointments in a dental clinic with a RESTful API and Docker deployment.",
     longDescription: "Dental Clinic Management System is a full-stack web application for managing a dental clinic's daily operations. It provides CRUD functionality for patients (with embedded addresses), dentists, and appointments. The frontend is built with vanilla HTML5, Bootstrap 4.4.1, and JavaScript ES6 using the Fetch API for asynchronous communication. The backend exposes a RESTful API via Spring Boot 2.7.17 with Java 17, following a layered architecture (Controller → Service → Repository → JPA Entities). Data persistence is handled by an embedded H2 database stored as a file, with the schema auto-created by Hibernate (ddl-auto=create). The entire application is containerized using a multi-stage Docker build and orchestrated via Docker Compose with a persistent volume for the database. ModelMapper 2.4.4 handles DTO-Entity conversions across three DTO layers (entrada, modificacion, salida). Exception handling is centralized via @RestControllerAdvice returning proper HTTP status codes (400, 404). The project includes integration tests using JUnit 5 and SpringBootTest.",
     tags: ["Spring Boot", "Java", "H2 Database", "Maven", "JPA/Hibernate", "Bootstrap", "REST API", "Docker", "Docker Compose", "JUnit 5", "ModelMapper"],
-    github: "https://github.com/MatiasCastellon1214/trabajoIntegradorBackEnd1.git",
-    liveUrl: "images/trabajoIntegradorBackEnd1.gif",
+    github: "https://github.com/MatiasCastellon1214¿/trabajoIntegradorBackEnd1.git",
+    liveUrl: "images/trabajoIntegradorBackEnd1.gif¿",
     workflow: "images/BackendProject.png",
     details: {
         role: "Full Stack Developer",
@@ -159,6 +167,20 @@ const projects: Project[] = [
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedWorkflowProject, setSelectedWorkflowProject] = useState<Project | null>(null);
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+
+    setCount(api.scrollSnapList().length);
+    setCurrent(api.selectedScrollSnap() + 1);
+
+    api.on("select", () => {
+      setCurrent(api.selectedScrollSnap() + 1);
+    });
+  }, [api]);
 
   return (
     <section id="projects" className="px-6 py-24 border-t border-border/30 bg-background/50">
@@ -175,79 +197,114 @@ export function ProjectsSection() {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {projects.map((project) => (
-            <article
-              key={project.title}
-              onClick={() => setSelectedProject(project)}
-              className="group relative overflow-hidden flex flex-col rounded border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_12px_24px_-10px_rgba(193,155,108,0.12)] cursor-pointer h-full"
-            >
-              {/* Retro-Minimalist Banner */}
-              <div className="relative h-48 w-full bg-secondary/40 border-b border-border overflow-hidden flex items-center justify-center group-hover:bg-secondary/50 transition-colors">
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#3c4f40_1px,transparent_1px),linear-gradient(to_bottom,#3c4f40_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20" />
-                
-                <div className="z-10 flex flex-col items-center gap-2 text-center p-4">
-                  <div className="rounded-full bg-background/90 p-3 border border-border shadow-xs group-hover:scale-110 transition-transform duration-300">
-                    <Code className="h-5 w-5 text-primary" />
+        <Carousel
+          setApi={setApi}
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-6">
+            {projects.map((project) => (
+              <CarouselItem
+                key={project.title}
+                className="pl-6 basis-full md:basis-1/2 lg:basis-1/3"
+              >
+                <article
+                  onClick={() => setSelectedProject(project)}
+                  className="group relative overflow-hidden flex flex-col rounded border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_12px_24px_-10px_rgba(193,155,108,0.12)] cursor-pointer h-full"
+                >
+                  {/* Retro-Minimalist Banner */}
+                  <div className="relative h-48 w-full bg-secondary/40 border-b border-border overflow-hidden flex items-center justify-center group-hover:bg-secondary/50 transition-colors">
+                    <div className="absolute inset-0 bg-[linear-gradient(to_right,#3c4f40_1px,transparent_1px),linear-gradient(to_bottom,#3c4f40_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20" />
+                    
+                    <div className="z-10 flex flex-col items-center gap-2 text-center p-4">
+                      <div className="rounded-full bg-background/90 p-3 border border-border shadow-xs group-hover:scale-110 transition-transform duration-300">
+                        <Code className="h-5 w-5 text-primary" />
+                      </div>
+                      <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground/80 mt-1">
+                        {project.tags[0]} // STAGE_SANDBOX
+                      </span>
+                    </div>
                   </div>
-                  <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground/80 mt-1">
-                    {project.tags[0]} // STAGE_SANDBOX
-                  </span>
-                </div>
+
+                  {/* Card Body */}
+                  <div className="p-6 flex flex-col flex-grow">
+                    <h3 className="mb-2.5 text-xl font-bold text-foreground group-hover:text-primary transition-colors flex items-center justify-between">
+                      {project.title}
+                    </h3>
+                    <p className="mb-5 flex-grow text-sm leading-relaxed text-muted-foreground/90 line-clamp-3">
+                      {project.shortDescription}
+                    </p>
+                    <div className="mb-5 flex flex-wrap gap-1.5">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded bg-secondary px-2 py-0.5 font-mono text-[10px] text-muted-foreground border border-border/30"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 border-t border-border/20 mt-auto">
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()} // Prevent opening dialog on github icon click
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-primary transition-colors py-1"
+                        aria-label={`View ${project.title} on GitHub`}
+                      >
+                        <Github className="h-4 w-4" />
+                        <span>repository</span>
+                      </a>
+
+                      {project.workflow && (
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation(); // Prevent opening details dialog
+                            setSelectedWorkflowProject(project);
+                          }}
+                          className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-primary transition-colors py-1 cursor-pointer"
+                        >
+                          <Workflow className="h-4 w-4 text-accent" />
+                          <span>workflow</span>
+                        </button>
+                      )}
+
+                      <span className="ml-auto font-mono text-xs text-primary/80 group-hover:text-primary transition-colors flex items-center gap-1">
+                        read_more <span className="transition-transform group-hover:translate-x-1">→</span>
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+
+          {/* Minimalist Controls and Progress Bar */}
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/20 pt-6">
+            {/* Custom Progress Bar & Text Indicator */}
+            <div className="flex items-center gap-4 w-full sm:w-auto">
+              <span className="font-mono text-xs text-muted-foreground select-none">
+                [ 0{current} / 0{count} ]
+              </span>
+              <div className="relative h-[2px] w-24 sm:w-32 bg-border/40 rounded overflow-hidden">
+                <div
+                  className="absolute left-0 top-0 h-full bg-primary transition-all duration-300 ease-out"
+                  style={{ width: `${(current / (count || 1)) * 100}%` }}
+                />
               </div>
+            </div>
 
-              {/* Card Body */}
-              <div className="p-6 flex flex-col flex-grow">
-                <h3 className="mb-2.5 text-xl font-bold text-foreground group-hover:text-primary transition-colors flex items-center justify-between">
-                  {project.title}
-                </h3>
-                <p className="mb-5 flex-grow text-sm leading-relaxed text-muted-foreground/90 line-clamp-3">
-                  {project.shortDescription}
-                </p>
-                <div className="mb-5 flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded bg-secondary px-2 py-0.5 font-mono text-[10px] text-muted-foreground border border-border/30"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 border-t border-border/20 mt-auto">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()} // Prevent opening dialog on github icon click
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-primary transition-colors py-1"
-                    aria-label={`View ${project.title} on GitHub`}
-                  >
-                    <Github className="h-4 w-4" />
-                    <span>repository</span>
-                  </a>
-
-                  {project.workflow && (
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation(); // Prevent opening details dialog
-                        setSelectedWorkflowProject(project);
-                      }}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-primary transition-colors py-1 cursor-pointer"
-                    >
-                      <Workflow className="h-4 w-4 text-accent" />
-                      <span>workflow</span>
-                    </button>
-                  )}
-
-                  <span className="ml-auto font-mono text-xs text-primary/80 group-hover:text-primary transition-colors flex items-center gap-1">
-                    read_more <span className="transition-transform group-hover:translate-x-1">→</span>
-                  </span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+            {/* Custom Styled Buttons */}
+            <div className="flex gap-2">
+              <CarouselPrevious className="static translate-y-0 h-9 w-9 rounded-md border border-border/50 bg-card/50 hover:bg-secondary hover:border-primary/30 text-muted-foreground hover:text-primary transition-all" />
+              <CarouselNext className="static translate-y-0 h-9 w-9 rounded-md border border-border/50 bg-card/50 hover:bg-secondary hover:border-primary/30 text-muted-foreground hover:text-primary transition-all" />
+            </div>
+          </div>
+        </Carousel>
       </div>
 
       {/* Rich Project Details Dialog */}
